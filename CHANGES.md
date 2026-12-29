@@ -3,7 +3,7 @@
 ## 3.1 (unreleased)
 
 
-- Nothing changed yet.
+- Detect dependencies used by ZCML widget templates and layouts (#136).
 
 
 ## 3.0 (2026-04-08)
