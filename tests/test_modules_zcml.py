@@ -8,6 +8,7 @@ ZCML_TEMPLATE = """
 <configure
   xmlns="http://namespaces.zope.org/zope"
   xmlns:browser="http://namespaces.zope.org/browser"
+  xmlns:z3c="http://namespaces.zope.org/z3c"
   xmlns:genericsetup="http://namespaces.zope.org/genericsetup">
 
 {0}
@@ -138,3 +139,33 @@ def test_zcml_implements(tmpdir, result, imports):
     zcml_stanza = f'<implements interface="{imports}" />'
     dotted_names = _get_zcml_imports_on_file(tmpdir, zcml_stanza)
     _verify_dotted_names(dotted_names, imports, result)
+
+
+@pytest.mark.parametrize(
+    "directive", ("widgetTemplate", "widgetLayout", "objectWidgetTemplate")
+)
+def test_zcml_widget_template(tmpdir, directive):
+    widget = "plone.formwidget.namedfile.interfaces.INamedFileWidget"
+    zcml_stanza = f"""
+        <z3c:{directive}
+            widget="{widget}"
+            template="templates/file_input.pt"
+            layer=".interfaces.IPloneFormLayer"
+            field="zope.schema.interfaces.IField"
+            mode="input"
+            contentType="text/html"
+        />
+    """
+    dotted_names = _get_zcml_imports_on_file(tmpdir, zcml_stanza)
+    assert sorted(dotted_names) == [widget, "zope.schema.interfaces.IField"]
+
+
+def test_zcml_object_widget_schema(tmpdir):
+    zcml_stanza = """
+        <z3c:objectWidgetTemplate
+            schema="example.interfaces.IAddress"
+            template="templates/address.pt"
+        />
+    """
+    dotted_names = _get_zcml_imports_on_file(tmpdir, zcml_stanza)
+    assert dotted_names == ["example.interfaces.IAddress"]

@@ -128,6 +128,9 @@ class ZCMLFile(BaseModule):
     components and more.
     """
 
+    # GlobalObject fields shared by the z3c.form widget template directives.
+    WIDGET_ATTRIBUTES = ("for", "layer", "view", "field", "widget")
+
     ELEMENTS = {
         "include": ("package",),
         "adapter": ("for", "factory", "provides"),
@@ -137,6 +140,9 @@ class ZCMLFile(BaseModule):
         "securityPolicy": ("component",),
         "genericsetup:registerProfile": ("provides",),
         "implements": ("interface",),
+        "z3c:widgetTemplate": WIDGET_ATTRIBUTES,
+        "z3c:widgetLayout": WIDGET_ATTRIBUTES,
+        "z3c:objectWidgetTemplate": WIDGET_ATTRIBUTES + ("schema",),
     }
 
     @classmethod
