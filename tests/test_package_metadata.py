@@ -93,7 +93,7 @@ def test_get_extra_dependencies(minimal_structure, mock_inspect_wheel):
     assert "mock" in extra_packages
 
 
-def test_get_extra_dependencies_ignore_zope(minimal_structure, mock_inspect_wheel):
+def test_extra_dependencies_keep_zope(minimal_structure, mock_inspect_wheel):
     path, _ = minimal_structure
 
     mock_inspect_wheel.return_value = dist_info(
@@ -104,7 +104,7 @@ def test_get_extra_dependencies_ignore_zope(minimal_structure, mock_inspect_whee
     extras = list(metadata.get_extras_dependencies())
     extra_packages = [x.name for x in extras[0][1]]
     assert len(extras) == 1
-    assert "Zope" not in extra_packages
+    assert "Zope" in extra_packages
     assert "zope.interface" in extra_packages
 
 
