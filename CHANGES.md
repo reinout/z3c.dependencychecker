@@ -3,7 +3,7 @@
 ## 3.1 (unreleased)
 
 
-- Nothing changed yet.
+- Honor user mappings for Zope in test extras without masking missing runtime dependencies (#144).
 
 
 ## 3.0 (2026-04-08)

@@ -77,9 +77,6 @@ class PackageMetadata:
 
         extras_mapping = defaultdict(list)
         for requirement in all_dependencies:
-            if requirement["name"] == "Zope":
-                continue
-
             if requirement["marker"] and "extra" in requirement["marker"]:
                 extra_name = requirement["marker"].split("extra == ")[1].strip('"')
                 extras_mapping[extra_name].append(

@@ -125,6 +125,25 @@ def test_filter_out_mappings_on_test(minimal_structure, mock_inspect_wheel):
     assert package.imports._filter_out_mappings_on_test(zope_dotted_name)
 
 
+def test_zope_mapping_in_test_extra(minimal_structure, mock_inspect_wheel):
+    path, package_name = minimal_structure
+    mock_inspect_wheel.return_value = dist_info(
+        name=package_name, requirements=["test|Zope|"]
+    )
+    _write_user_config(path, '[tool.dependencychecker]\nZope = ["zope.component"]')
+    (path / package_name / "test_example.py").write_text(
+        "from zope.component import provideUtility\nimport zope.unmapped"
+    )
+    (path / package_name / "runtime.py").write_text("import zope.component")
+
+    package = Package(path)
+    package.inspect()
+
+    assert package.imports.get_missing_test_imports() == [DottedName("zope.unmapped")]
+    assert package.imports.get_unneeded_test_requirements() == []
+    assert package.imports.get_missing_imports() == [DottedName("zope.component")]
+
+
 def test_more_user_mappings(minimal_structure, mock_inspect_wheel):
     path, package_name = minimal_structure
     mock_inspect_wheel.return_value = dist_info(

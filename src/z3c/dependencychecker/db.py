@@ -369,13 +369,16 @@ class ImportsDatabase:
     def _filter_user_mappings(self, dotted_names):
         """Remove dotted names that are in user mappings"""
         result = []
+        test_requirements = self._get_test_extra()
         for single_import in dotted_names:
-            for provided_package in self.reverse_user_mappings:
+            for provided_package, provider in self.reverse_user_mappings.items():
+                if not single_import.is_test and provider in test_requirements:
+                    continue
                 if single_import in provided_package:
                     logger.debug(
                         "Skip %s as is part of user mapping %s",
                         single_import,
-                        self.reverse_user_mappings[provided_package],
+                        provider,
                     )
                     break
             else:
